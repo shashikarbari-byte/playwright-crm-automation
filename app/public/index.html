@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mini CRM</title>
+<style>
+  body{font:15px system-ui,sans-serif;max-width:900px;margin:24px auto;padding:0 16px}
+  form{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  table{width:100%;border-collapse:collapse} td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}
+  .stats{display:flex;gap:24px} .error{color:#b00020} [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Mini CRM</h1>
+<section id="login-view" hidden>
+  <form id="login-form" novalidate>
+    <label>Email <input id="email" type="email"></label>
+    <label>Password <input id="password" type="password"></label>
+    <button>Sign in</button>
+  </form>
+  <p class="error" role="alert" data-testid="login-error"></p>
+</section>
+<section id="app-view" hidden>
+  <p><span data-testid="current-user"></span> <button id="logout" type="button">Log out</button></p>
+  <div class="stats">
+    <p>Contacts: <b data-testid="stat-total"></b></p>
+    <p>Won: <b data-testid="stat-won"></b></p>
+    <p>Open pipeline: <b data-testid="stat-pipeline"></b></p>
+  </div>
+  <h2>Contact</h2>
+  <form id="contact-form" novalidate>
+    <label>Name <input id="name"></label>
+    <label>Work email <input id="contact-email"></label>
+    <label>Company <input id="company"></label>
+    <label for="stage">Stage</label><select id="stage"></select>
+    <label>Deal value <input id="value" type="number" min="0" value="0"></label>
+    <button>Save contact</button>
+  </form>
+  <p class="error" role="alert" data-testid="form-error"></p>
+  <h2>Contacts</h2>
+  <label>Search <input id="search" type="search"></label>
+  <label for="filter">Filter by stage</label> <select id="filter"><option value="">All</option></select>
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Company</th><th>Stage</th><th>Value</th><th>Actions</th></tr></thead>
+    <tbody data-testid="contact-rows"></tbody>
+  </table>
+  <p data-testid="empty-state" hidden>No contacts found</p>
+</section>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+[
+  { "name": "Admin User", "email": "admin@crm.test", "password": "Admin@123", "role": "admin" },
+  { "name": "Sales Rep", "email": "sales@crm.test", "password": "Sales@123", "role": "sales" }
+]
