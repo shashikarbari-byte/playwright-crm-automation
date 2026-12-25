@@ -8,7 +8,7 @@ depend on a third-party demo site. Playwright starts it automatically.
 
 ## What is covered
 
-47 test cases: 26 API and 21 UI (the UI suite is configured for Chromium, Firefox and WebKit).
+47 test cases: 26 API and 21 UI (the UI suite is configured for Chromium and Firefox).
 
 | Area | Scenarios |
 |---|---|
@@ -39,7 +39,7 @@ Requires Node.js 20 or newer.
 
 ```bash
 npm ci
-npx playwright install
+npx playwright install chromium firefox
 npm test                 # everything
 npm run test:api         # API only
 npm run test:smoke       # critical path
@@ -55,7 +55,7 @@ Demo logins (fake, local only) are in `test-data/users.json`.
 
 ## CI
 
-GitHub Actions runs a type check and lint, then the `api`, `chromium`, `firefox` and `webkit` jobs in
+GitHub Actions runs a type check and lint, then the `api`, `chromium` and `firefox` jobs in
 parallel, and merges their results into one HTML report. It runs on push, pull request and nightly.
 
 ## Docker

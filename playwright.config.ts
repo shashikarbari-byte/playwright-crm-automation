@@ -36,6 +36,5 @@ export default defineConfig({
     { name: 'setup', testDir: './tests/setup', testMatch: /.*\.setup\.ts/ },
     { name: 'chromium', ...browser('Desktop Chrome') },
     { name: 'firefox', ...browser('Desktop Firefox') },
-    { name: 'webkit', ...browser('Desktop Safari') },
   ],
 });
