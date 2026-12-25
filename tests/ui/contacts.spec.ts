@@ -11,8 +11,8 @@ test.describe('Contacts', () => {
     await expect(contactsPage.row(contact.email)).toContainText('2500');
   });
 
-  test('move a contact to Won @smoke', async ({ crm, contactsPage }) => {
-    const contact = await crm.seed(buildContact());
+  test('move a contact to Won @smoke', async ({ seedContact, contactsPage }) => {
+    const contact = await seedContact();
     await contactsPage.goto();
     await contactsPage.edit(contact.email);
     await contactsPage.fillForm({ stage: 'Won' });
@@ -20,15 +20,15 @@ test.describe('Contacts', () => {
     await expect(contactsPage.row(contact.email)).toContainText('Won');
   });
 
-  test('delete a contact @regression', async ({ crm, contactsPage }) => {
-    const contact = await crm.seed(buildContact());
+  test('delete a contact @regression', async ({ seedContact, contactsPage }) => {
+    const contact = await seedContact();
     await contactsPage.goto();
     await contactsPage.delete(contact.email);
     await expect(contactsPage.row(contact.email)).toHaveCount(0);
   });
 
-  test('search and filter by stage @regression', async ({ crm, contactsPage }) => {
-    const contact = await crm.seed(buildContact({ stage: 'Lost' }));
+  test('search and filter by stage @regression', async ({ seedContact, contactsPage }) => {
+    const contact = await seedContact({ stage: 'Lost' });
     await contactsPage.goto();
     await contactsPage.search.fill(contact.company);
     await expect(contactsPage.rows).toHaveCount(1);

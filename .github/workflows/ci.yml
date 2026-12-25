@@ -4,12 +4,25 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '30 20 * * *' # nightly, 02:00 IST
 
 permissions:
   contents: read
 
 jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+
   test:
+    needs: static
     name: ${{ matrix.project }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -20,22 +33,34 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
+        with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run typecheck
       - name: Install browser
         if: matrix.project != 'api'
         # The login setup project runs in Chromium, so every UI job needs it too.
         run: npx playwright install --with-deps chromium ${{ matrix.project }}
-      - name: Run tests
-        run: npx playwright test --project=${{ matrix.project }}
+      - run: npx playwright test --project=${{ matrix.project }}
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: ${{ !cancelled() }}
         with:
-          name: report-${{ matrix.project }}
-          path: |
-            playwright-report/
-            test-results/
+          name: blob-${{ matrix.project }}
+          path: blob-report/
+          retention-days: 1
+
+  report:
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v7
+        with: { path: all-blobs, pattern: blob-*, merge-multiple: true }
+      - run: npx playwright merge-reports --reporter=html ./all-blobs
+      - uses: actions/upload-artifact@v6
+        with:
+          name: html-report
+          path: playwright-report/
           retention-days: 14

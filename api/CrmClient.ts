@@ -4,15 +4,15 @@ import { NewContact } from '../utils/contact-factory';
 export type Contact = NewContact & { id: number; phone: string };
 
 export class CrmClient {
-  private constructor(
+  constructor(
     private readonly request: APIRequestContext,
-    private readonly token: string,
+    readonly token: string,
   ) {}
 
   static async login(request: APIRequestContext, user: { email: string; password: string }) {
     const response = await request.post('/api/login', { data: { email: user.email, password: user.password } });
     expect(response.status(), 'login').toBe(200);
-    return new CrmClient(request, (await response.json()).token);
+    return new CrmClient(request, ((await response.json()) as { token: string }).token);
   }
 
   private get headers() {

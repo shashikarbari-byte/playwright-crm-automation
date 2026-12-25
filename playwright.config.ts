@@ -14,9 +14,10 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 2 : 0,
   workers: isCI ? 2 : undefined,
+  // CI writes blob reports, which the pipeline merges into one HTML report.
   reporter: isCI
-    ? [['github'], ['html', { open: 'never' }], ['junit', { outputFile: 'test-results/junit.xml' }]]
-    : [['list'], ['html', { open: 'never' }]],
+    ? [['github'], ['blob'], ['./reporters/summary-reporter.ts']]
+    : [['list'], ['html', { open: 'never' }], ['./reporters/summary-reporter.ts']],
 
   use: {
     baseURL: BASE_URL,
